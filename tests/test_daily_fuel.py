@@ -169,6 +169,20 @@ class DailyFuelTests(unittest.TestCase):
         self.assertEqual(validate_food(entries[0]), (600, 60, 9))
         self.assertEqual(entries, expand_meal([item], "meal-a", 2, "2025-04-01", "event-1"))
 
+    def test_measured_mixed_batch_fraction_preserves_sources_and_notes(self):
+        # The user approved one full, evenly mixed 2,000 g batch as the
+        # recipe's defined serving. The actual weighed serving is 400 g.
+        a = food(quantity=1500, notes="Measured homogeneous finished yield 2000 g; no unaccounted waste")
+        a.update(meal_id="batch", ingredient_id="a", ingredient="Example raw ingredient A")
+        b = food(quantity=500, basis_kcal=80, basis_protein_g=3, notes=a["notes"])
+        b.update(meal_id="batch", ingredient_id="b", ingredient="Example raw ingredient B")
+        entries = expand_meal([a, b], "batch", 400 / 2000, "2025-04-01", "event-mixed")
+        self.assertEqual([r["quantity"] for r in entries], [300, 100])
+        nutrients = [validate_food(r) for r in entries]
+        self.assertEqual(tuple(map(sum, zip(*nutrients))), (680, 63, 12))
+        self.assertTrue(all(r["source"] == "Fictional label" for r in entries))
+        self.assertTrue(all("finished yield 2000 g" in r["notes"] for r in entries))
+
     def test_optional_challenge_never_auto_passes_and_only_counts_plain_water(self):
         self.assertIsNone(challenge_summary({"water_ml":4000}, {}))
         settings = {"challenge_preset":"75-hard"}

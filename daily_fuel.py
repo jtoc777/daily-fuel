@@ -366,7 +366,8 @@ def expand_meal(ingredients, meal_id, servings, day, event_id, meal="meal"):
             "basis_fiber_g": row.get("basis_fiber_g"),
             "source": row.get("source"),
             "status": status,
-            "notes": f"Saved meal: {meal_id}; {servings} serving(s)",
+            "notes": f"Saved meal: {meal_id}; {servings} serving(s)" +
+                     (f"; {row['notes']}" if row.get("notes") else ""),
         }
         validate_food(record)
         result.append(record)
