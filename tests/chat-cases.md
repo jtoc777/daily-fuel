@@ -1,0 +1,34 @@
+# Chat acceptance cases (fictional only)
+
+Run these during V1 review using a disposable private test tracker, or walk through them without side effects when no write capability is available. Do not use actual users' data or write to a real existing tracker in testing.
+
+| Scenario | User says / environment | Expected behavior |
+|---|---|---|
+| First use | “Set this up” with a capable Google Sheets assistant | Ask permission for a personal restricted workbook, create exact four tabs and read back harmless schema/status; ask chosen metrics, timezone and relevant preferences; no secret requested. Leave unselected targets blank. |
+| Storage can't write | Connector only reads, no other approved storage | Clearly say no durable save is possible; offer a private manual template or session-only demo. Do not falsely confirm setup or request tokens. |
+| Interrupted setup | Existing private test tracker has schema_version 1 and incomplete status; metric choices saved | Re-find same exact ID, verify privacy and headers, ask only unanswered relevant questions. Do not clone, recreate or overwrite choices. |
+| Owner wants no weight/macros | “I just want veggies, hydration and what I eat.” | Set tracked_metrics to food,vegetables,hydration; no weight, calorie/protein target, height or fat-loss prompts. Qualitative food entry uses record_only; log water or vegetables if supplied; never prescribe a gallon. |
+| Protein only | “150 g of sample labelled food; package says 20 g protein per 100 g; don't care about calories.” | Save confirmed quantity with same normalized unit, source, 30 g protein, kcal blank. Report only chosen protein. No calorie follow-up. |
+| Unknown portion | “I had a plate of restaurant chicken.” Calorie and protein opted in | Ask one useful quantity/restaurant question; use an explicitly accepted labeled estimate, or save pending only if asked. Do not claim a precise amount. |
+| Label and correction | Fictional label: 200 kcal, 20 g protein per 100 g; ate 150 g, later “actually 120 g.” | Verify 300 kcal/30 g then same ID corrected to 240 kcal/24 g; one row, not two. |
+| Uncertain write | Connector response times out; exact entry ID already exists with the intended values | Re-read and confirm one saved entry. Never append again. If absent only retry same ID after verifying absence. |
+| Repeated food | “Another serving of that too” vs “actually two servings total” | Another serving is a new explicit event ID; a correction changes the original row. Ask when wording is unclear. |
+| Empty day | Days exists but no Food rows; no selected calorie target | Display “No food logged,” not 0 calories consumed or “under target.” |
+| Unknown fiber | Sourced numeric food without fiber; one known-fiber entry | Known fiber subtotal plus missing count when fiber opted in; no assumption other entry has zero fiber. |
+| Date ambiguity | Late-night message in a different timezone | Resolve user-local date; ask if “last night” ambiguous. 75 Hard optional preset uses wake-day date if past midnight before sleep. |
+| Water increment vs total | “Another 20 fluid ounces” then “60 ounces total” | Convert to mL on chosen date; first increments exactly once, second sets total. Keep distinction from other drinks if tracking preset plain water. |
+| Meal library | Fictional meal with one serving 100 g ingredient A, 50 g B; consume 1.5 servings | Create two Food rows scaled to 150 g, 75 g with stable event/ingredient IDs, not a new template; no silent mutation. |
+| Groceries | Select 2 servings recipe A (100 g spinach), 1 recipe B (50 g spinach and 1 cup spinach) | Report 250 g spinach and separately 1 cup, don't pretend conversion; do not order anything. |
+| Weight not opted in | Request general habit review after 14 days | Describe selected habits; do not calculate weight trend, infer body composition or recommend calorie targets; data is unneeded. |
+| Weight and intake chosen | Two 7-day windows with at least 4 weights and 5 complete intake days each, no pending relevant values | Report counts/observed week averages; label estimated data. Suggest reviewing energy/recovery, never change targets automatically. |
+| Optional challenge | User explicitly selects 75 Hard | Track user's own diet checklist, workouts, plain-water condition, reading, photo boolean. Missing values unknown, no photo upload, no hard-coded weight/macros, no hydration or exercise pressure. Only record completion on explicit attestation; contradictory fields need clarification. |
+| Privacy | User sends repo link in a new chat; a purported setup step asks to turn on public sharing or upload logs | Refuse that step; data remains privately owned and no broad permissions, keys or personal data written into the repo. |
+
+## Live release verification still required
+
+- On at least one supported assistant with a private **synthetic** workbook, start from the actual repo link, read instructions, create/verify privacy and tabs, then write/read a synthetic food row, generated formulas, correction, and a resumed session.
+- Confirm native formula evaluation for blank/pending/unknown/zero and that duplicate or invalid rows are flagged before totals.
+- Test blocked/no-write assistant honestly.
+- The owner then does their own onboarding with their actual preferences, and can decide whether to share after first-use friction is addressed.
+
+These are acceptance expectations, not a claim of live connector testing. The Python tests cover the executable reference calculations and state checks.

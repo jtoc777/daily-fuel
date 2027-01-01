@@ -1,0 +1,29 @@
+# Google Sheets adapter (first provisional route)
+
+Use only if the current assistant supports authorized creation, editing and reading of a **native Google Sheet**. A read-only connector or ordinary chat is not enough. Do not require shell installs, developer accounts, a separate server, public sharing or API keys. Use the assistant's native connector or create an equivalent private workbook through the user's approved browser/Drive workflow. Never transmit sensitive values until the private destination is approved and verified.
+
+## Set up once
+
+1. Confirm personal account and owner's permission. Search only for a user-confirmed tracker name/link if prior setup is plausible. If not found and create was uncertain, do not create another until resolved.
+2. Create a new private workbook called “Daily Fuel” (or name approved by user). Use a personal My Drive location with restricted sharing, not a shared folder; check the actual owner/account and permissions. If the connector cannot establish privacy, show how the owner can verify restricted access and wait for confirmation before any personal data is written.
+3. Load the exact four tabs and row-1 headers defined in [schema.json](../schema.json): Settings, Food, Days, Meals. On a fresh blank workbook, rename the existing blank tab or add tabs; avoid deleting unrelated existing content. Freeze header rows, set reasonable widths; optional formatting never matters more than verified contents. Use ISO text dates and preserve leading IDs. For Sheets batch updates, set `userEnteredValue.stringValue` for text, `numberValue` or `boolValue` for typed values, and `formulaValue` only for formulas supplied by this repository. If using value APIs, use RAW for input cells and USER_ENTERED only on the controlled formula cells; no untrusted text as spreadsheet formulas. Do not let Drive locale parse date/ID strings.
+4. Initialize Settings rows with `schema_version=1`, `setup_state=incomplete` (these harmless values also test read/write). Read both back, along with tab/header metadata, and confirm exact values. Use Settings key uniqueness and one value each. The `tracked_metrics` field is an owner's explicit comma-separated selection (blank allowed); include it after the interview, not before selecting goals. Do not populate real personal details until the privacy gate passes. Then fill settings as onboarding proceeds; schema version and setup state govern resumption.
+5. Return the verified workbook URL; keep it in the user's private conversation/bookmark. Each friend creates their own workbook; do not change sharing or put the URL in the repo. On resume, confirm account, ownership, headers, schema version, and exact tracker ID. If layout differs, do not modify or migrate unknown data without explicit approval.
+
+## Exact writes and formulas
+
+- Read only bounded target ranges or search by date/ID. For example, Food column A identifies an entry; Days column A identifies a date; Settings column A is the key. Before saving, verify uniqueness and expected prior values. If duplicate or conflicting, stop and reconcile.
+- Write literal input fields in schema order. All generated formulas are in the schema's `formulas` map: replace every `{row}` with the actual physical row number (first data row = 2). Food formulas N:P and Days formulas O:Y must exist in each populated row. Do not insert an incomplete fake row solely to pre-fill formulas. For Food, notes Q is an input field; write separately or as part of a single typed row update. For Days, A:N and Z:AG are inputs (Z:AG reserved for optional challenge preset). Keep formula expressions intact when correcting the corresponding row inputs.
+- Always ensure one Days row per date when logging food. Read the recalculated Daily outputs: O numeric logged count, P pending count, Q estimate count, R invalid count, S known kcal, T known protein, U known fiber, V/W/X unknown fiber/kcal/protein counts, Y qualitative-only count. Only surface metrics selected in Settings. The data formulas are deterministic from the schema. In an unusual connector without native formula writes, an assistant may calculate from the actual source values using the reference logic, but must not claim formula-backed totals or overwrite the output columns with unverified text.
+- An exact readback must show the intended input values, formulas where created, no duplicate keys, and plausible generated outputs. Pending/void/record_only rows contribute no nutrition. A numeric row may contain only some nutrient values; missing counts indicate partial subtotals. If a field is blank or a formula error appears, distinguish that from zero and repair before reporting exact totals. Do not use stale cached totals. Wait/re-read after recalculation if needed, but do not repeatedly append.
+- For uncertain save outcomes, search for the same ID and compare actual values before retry. If found identical, report saved once; if not found and the authorized connector confirms absence, retry using the same ID. If conflicting, ask before overwriting. For an uncertain day-metric update, compare the value to the pre-write value and expected updated total rather than re-adding the increment.
+
+## Optional portability
+
+The public contract is storage-provider neutral: four tables, unique keys, typed inputs, provenance, and deterministic summaries. For a private JSON snapshot (not a second live database), the optional calculator expects:
+
+```json
+{"settings":{"schema_version":1,"timezone":"Etc/UTC"},"food":[],"days":[],"meals":[]}
+```
+
+Use row objects keyed by field names, numeric JSON numbers and boolean JSON booleans, dates in ISO text, and omit or set `null` for missing values. Don't include generated formula cells or personal credentials. Keep snapshots outside the repository. Export only when the user requests it.

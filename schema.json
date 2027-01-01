@@ -1,0 +1,198 @@
+{
+  "version": 1,
+  "date_format": "YYYY-MM-DD (ISO text; user timezone)",
+  "canonical_units": {
+    "weight": "lb",
+    "water": "ml",
+    "energy": "kcal",
+    "protein": "g",
+    "fiber": "g"
+  },
+  "tables": {
+    "Settings": {
+      "headers": [
+        "key",
+        "value"
+      ],
+      "required_keys": [
+        "schema_version",
+        "setup_state",
+        "timezone",
+        "weight_display_unit",
+        "water_display_unit",
+        "tracked_metrics"
+      ],
+      "optional_keys": [
+        "calorie_target_kcal",
+        "protein_target_g",
+        "water_target_ml",
+        "fiber_target_g",
+        "vegetable_target_servings",
+        "food_preferences",
+        "dietary_restrictions",
+        "cooking_tolerance",
+        "schedule",
+        "habit_goals",
+        "start_date",
+        "estimate_policy",
+        "review_notes",
+        "goal",
+        "challenge_preset",
+        "challenge_start_date",
+        "diet_plan"
+      ],
+      "setup_values": [
+        "incomplete",
+        "complete"
+      ],
+      "formulas": {},
+      "tracked_metrics_options": [
+        "food",
+        "calories",
+        "protein",
+        "fiber",
+        "weight",
+        "hydration",
+        "vegetables",
+        "workouts",
+        "reading",
+        "progress_photo"
+      ],
+      "challenge_presets": [
+        "",
+        "75-hard"
+      ]
+    },
+    "Food": {
+      "headers": [
+        "entry_id",
+        "date",
+        "meal",
+        "food",
+        "quantity",
+        "unit",
+        "basis_quantity",
+        "basis_unit",
+        "basis_kcal",
+        "basis_protein_g",
+        "basis_fiber_g",
+        "source",
+        "status",
+        "kcal",
+        "protein_g",
+        "fiber_g",
+        "notes"
+      ],
+      "unique_key": [
+        "entry_id"
+      ],
+      "statuses": [
+        "confirmed",
+        "estimate",
+        "record_only",
+        "pending",
+        "void"
+      ],
+      "formulas": {
+        "N": "=IF(AND(AND(OR(M{row}=\"confirmed\",M{row}=\"estimate\"),ISNUMBER(E{row}),E{row}>0,ISNUMBER(G{row}),G{row}>0,F{row}=H{row},F{row}<>\"\",L{row}<>\"\"),ISNUMBER(I{row}),I{row}>=0),E{row}/G{row}*I{row},\"\")",
+        "O": "=IF(AND(AND(OR(M{row}=\"confirmed\",M{row}=\"estimate\"),ISNUMBER(E{row}),E{row}>0,ISNUMBER(G{row}),G{row}>0,F{row}=H{row},F{row}<>\"\",L{row}<>\"\"),ISNUMBER(J{row}),J{row}>=0),E{row}/G{row}*J{row},\"\")",
+        "P": "=IF(AND(AND(OR(M{row}=\"confirmed\",M{row}=\"estimate\"),ISNUMBER(E{row}),E{row}>0,ISNUMBER(G{row}),G{row}>0,F{row}=H{row},F{row}<>\"\",L{row}<>\"\"),ISNUMBER(K{row}),K{row}>=0),E{row}/G{row}*K{row},\"\")"
+      }
+    },
+    "Days": {
+      "headers": [
+        "date",
+        "weight_lb",
+        "water_ml",
+        "workout_1",
+        "workout_1_min",
+        "workout_1_outdoors",
+        "workout_2",
+        "workout_2_min",
+        "workout_2_outdoors",
+        "reading_pages",
+        "progress_photo_done",
+        "food_log_complete",
+        "vegetable_servings",
+        "notes",
+        "logged_rows",
+        "pending_count",
+        "estimated_count",
+        "invalid_food_count",
+        "logged_kcal",
+        "logged_protein_g",
+        "known_fiber_g",
+        "fiber_unknown_count",
+        "kcal_unknown_count",
+        "protein_unknown_count",
+        "record_only_count",
+        "plain_water_ml",
+        "workouts_continuous",
+        "workouts_separated_3h",
+        "reading_qualifies",
+        "diet_followed",
+        "no_alcohol",
+        "no_cheat_meals",
+        "challenge_day_attestation"
+      ],
+      "unique_key": [
+        "date"
+      ],
+      "formulas": {
+        "O": "=IF(A{row}=\"\",\"\",COUNTIFS(Food!$B$2:$B,$A{row},Food!$M$2:$M,\"confirmed\")+COUNTIFS(Food!$B$2:$B,$A{row},Food!$M$2:$M,\"estimate\"))",
+        "P": "=IF(A{row}=\"\",\"\",COUNTIFS(Food!$B$2:$B,$A{row},Food!$M$2:$M,\"pending\"))",
+        "Q": "=IF(A{row}=\"\",\"\",COUNTIFS(Food!$B$2:$B,$A{row},Food!$M$2:$M,\"estimate\"))",
+        "R": "=IF(A{row}=\"\",\"\",COUNTIFS(Food!$B$2:$B,$A{row},Food!$M$2:$M,\"confirmed\",Food!$N$2:$N,\"\",Food!$O$2:$O,\"\",Food!$P$2:$P,\"\")+COUNTIFS(Food!$B$2:$B,$A{row},Food!$M$2:$M,\"estimate\",Food!$N$2:$N,\"\",Food!$O$2:$O,\"\",Food!$P$2:$P,\"\"))",
+        "S": "=IF(OR(A{row}=\"\",O{row}=0,R{row}>0,O{row}+Y{row}=W{row}),\"\",SUMIFS(Food!$N$2:$N,Food!$B$2:$B,$A{row},Food!$M$2:$M,\"confirmed\")+SUMIFS(Food!$N$2:$N,Food!$B$2:$B,$A{row},Food!$M$2:$M,\"estimate\"))",
+        "T": "=IF(OR(A{row}=\"\",O{row}=0,R{row}>0,O{row}+Y{row}=X{row}),\"\",SUMIFS(Food!$O$2:$O,Food!$B$2:$B,$A{row},Food!$M$2:$M,\"confirmed\")+SUMIFS(Food!$O$2:$O,Food!$B$2:$B,$A{row},Food!$M$2:$M,\"estimate\"))",
+        "U": "=IF(OR(A{row}=\"\",O{row}=0,R{row}>0,O{row}+Y{row}=V{row}),\"\",SUMIFS(Food!$P$2:$P,Food!$B$2:$B,$A{row},Food!$M$2:$M,\"confirmed\")+SUMIFS(Food!$P$2:$P,Food!$B$2:$B,$A{row},Food!$M$2:$M,\"estimate\"))",
+        "V": "=IF(A{row}=\"\",\"\",O{row}+Y{row}-(COUNTIFS(Food!$B$2:$B,$A{row},Food!$M$2:$M,\"confirmed\",Food!$P$2:$P,\"<>\")+COUNTIFS(Food!$B$2:$B,$A{row},Food!$M$2:$M,\"estimate\",Food!$P$2:$P,\"<>\")))",
+        "W": "=IF(A{row}=\"\",\"\",O{row}+Y{row}-(COUNTIFS(Food!$B$2:$B,$A{row},Food!$M$2:$M,\"confirmed\",Food!$N$2:$N,\"<>\")+COUNTIFS(Food!$B$2:$B,$A{row},Food!$M$2:$M,\"estimate\",Food!$N$2:$N,\"<>\")))",
+        "X": "=IF(A{row}=\"\",\"\",O{row}+Y{row}-(COUNTIFS(Food!$B$2:$B,$A{row},Food!$M$2:$M,\"confirmed\",Food!$O$2:$O,\"<>\")+COUNTIFS(Food!$B$2:$B,$A{row},Food!$M$2:$M,\"estimate\",Food!$O$2:$O,\"<>\")))",
+        "Y": "=IF(A{row}=\"\",\"\",COUNTIFS(Food!$B$2:$B,$A{row},Food!$M$2:$M,\"record_only\"))"
+      },
+      "challenge_day_attestation_values": [
+        "complete",
+        "not_completed",
+        ""
+      ]
+    },
+    "Meals": {
+      "headers": [
+        "meal_id",
+        "meal_name",
+        "ingredient_id",
+        "ingredient",
+        "quantity",
+        "unit",
+        "basis_quantity",
+        "basis_unit",
+        "basis_kcal",
+        "basis_protein_g",
+        "basis_fiber_g",
+        "source",
+        "status",
+        "notes"
+      ],
+      "unique_key": [
+        "ingredient_id"
+      ],
+      "statuses": [
+        "confirmed",
+        "estimate",
+        "record_only",
+        "pending"
+      ],
+      "formulas": {}
+    }
+  },
+  "rules": {
+    "input_columns_only": "Write literal text and numeric/boolean values into input columns. Formula columns are read-only generated outputs. Do not copy private examples into the public repository.",
+    "food_units": "quantity and nutrition basis quantity must use the same normalized unit; use sourced or supplied conversions, never assume density.",
+    "missing": "Blank means unknown, not zero. Pending, void and record_only entries contribute no nutrition. Individual nutrients may be unknown; report known subtotals and missing counts. Explicit zero may be legitimate.",
+    "unique": "Unique IDs per Food entry and Meal ingredient; one Days row per local date. Re-read after an uncertain write, update exact existing key on correction.",
+    "meals": "Each row is one ingredient for exactly one serving of a named saved meal. Explicitly scale when logging or making a grocery list.",
+    "optional_metrics": "tracked_metrics is a comma-separated list of user-selected metrics; empty is allowed. Do not ask for or require weight, calorie, protein, goals, or challenge data not selected. Hydration is suggested, not prescribed.",
+    "optional_challenge": "Only when user elects the 75-hard preset, record plain_water_ml independently of general water, challenge checklist flags and explicit completion attestation; unknown stays unknown, safety comes first."
+  }
+}

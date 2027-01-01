@@ -1,0 +1,26 @@
+# Keep all private tracker data and credentials out of the repo.
+.env*
+!.env.example
+*.db
+*.sqlite*
+*.xlsx
+*.csv
+*.tsv
+*.json
+!schema.json
+*.jsonl
+*.log
+*.pem
+*.key
+*.png
+*.jpg
+*.jpeg
+*.pdf
+data/
+private/
+exports/
+tracker.json
+credentials*.json
+__pycache__/
+*.pyc
+.DS_Store
