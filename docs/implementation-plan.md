@@ -23,4 +23,4 @@
 - A friend's chat lacking write access never receives a false success message or request for credentials.
 - ISO local dates and units stay consistent across storage providers.
 
-**Verification gate:** Public release and install/link setup remain pending. Run the live native Sheets connector and fresh-chat round trip in a private synthetic workbook before calling V1 share-ready. The local Python tests are reference validation, not evidence of live connector capability.
+**Verification gate:** Native Sheets connector integration passed with a single private synthetic workbook (see verification.md). Public release, install/link setup and fresh-chat onboarding/resume remain pending. Local Python tests validate reference calculations; integration evidence is recorded separately.

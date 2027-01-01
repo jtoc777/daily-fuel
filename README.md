@@ -22,7 +22,7 @@ That's it **on a capable assistant**: for example, one with an authenticated Goo
 - "Give me a grocery list for three bowls and two of my breakfasts."
 - "Review my first two weeks, but don't change my targets until we talk."
 
-The onboarding is deliberately individual: choose the metrics you want, from food journaling and hydration to calories, protein, vegetables, workouts or weight. No calorie goal, weigh-in, or weight-loss goal is required. Your goals and preferences live in **your** private tracker, not in the code. If you voluntarily follow the 75 Hard program, there's an optional unofficial checklist ([official program rules](https://andyfrisella.com/blogs/articles/what-is-75-hard)); it does not set a hydration or exercise target for everyone.
+The onboarding is deliberately individual: choose the metrics you want, from food journaling and hydration to calories, protein, vegetables, workouts or weight. No calorie goal, weigh-in, or weight-loss goal is required. Your goals and preferences, including optional qualitative food-budget context, live in **your** private tracker, not in the code. It can suggest what to eat next from the day’s logs and chosen goals; it does not track spending. If you voluntarily follow the 75 Hard program, there's an optional unofficial checklist ([official program rules](https://andyfrisella.com/blogs/articles/what-is-75-hard)); it does not set a hydration or exercise target for everyone.
 
 ## What it records
 
@@ -50,4 +50,4 @@ python3 -m unittest discover -s tests -v
 python3 daily_fuel.py --help
 ```
 
-The local tests currently exercise the reference calculations and storage gate, not a live assistant's connector. Live cross-chat and Sheets round-trip acceptance must be checked before public release. See [docs/design.md](docs/design.md).
+The local tests exercise reference calculations and the storage gate. A native Google Sheets synthetic integration test also passed: create, private permission verification, schema, writes, formula calculations, correction and repeat-ID detection. Fresh-chat onboarding/resume still needs a live trial before public release. See [docs/verification.md](docs/verification.md).

@@ -1,4 +1,4 @@
-# Google Sheets adapter (first provisional route)
+# Google Sheets adapter
 
 Use only if the current assistant supports authorized creation, editing and reading of a **native Google Sheet**. A read-only connector or ordinary chat is not enough. Do not require shell installs, developer accounts, a separate server, public sharing or API keys. Use the assistant's native connector or create an equivalent private workbook through the user's approved browser/Drive workflow. Never transmit sensitive values until the private destination is approved and verified.
 

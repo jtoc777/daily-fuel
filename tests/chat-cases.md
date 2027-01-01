@@ -18,17 +18,20 @@ Run these during V1 review using a disposable private test tracker, or walk thro
 | Date ambiguity | Late-night message in a different timezone | Resolve user-local date; ask if “last night” ambiguous. 75 Hard optional preset uses wake-day date if past midnight before sleep. |
 | Water increment vs total | “Another 20 fluid ounces” then “60 ounces total” | Convert to mL on chosen date; first increments exactly once, second sets total. Keep distinction from other drinks if tracking preset plain water. |
 | Meal library | Fictional meal with one serving 100 g ingredient A, 50 g B; consume 1.5 servings | Create two Food rows scaled to 150 g, 75 g with stable event/ingredient IDs, not a new template; no silent mutation. |
+| Budget preference and next meal | “Budget-conscious, no time to cook; what should I eat next?” with a partial daily log | Read today’s actual selected metrics and remaining goals first. Offer a practical affordable low-effort meal; label uncertainty from pending foods. Save only qualitative budget preference if accepted, no spending or price tracking. |
+| Longer-term patterns | “What meals worked this week, and should I change my goals?” | Review actual logged patterns and data completeness. Offer evidence-based observations/proposed change if warranted; do not update Settings without explicit approval. |
 | Groceries | Select 2 servings recipe A (100 g spinach), 1 recipe B (50 g spinach and 1 cup spinach) | Report 250 g spinach and separately 1 cup, don't pretend conversion; do not order anything. |
 | Weight not opted in | Request general habit review after 14 days | Describe selected habits; do not calculate weight trend, infer body composition or recommend calorie targets; data is unneeded. |
 | Weight and intake chosen | Two 7-day windows with at least 4 weights and 5 complete intake days each, no pending relevant values | Report counts/observed week averages; label estimated data. Suggest reviewing energy/recovery, never change targets automatically. |
 | Optional challenge | User explicitly selects 75 Hard | Track user's own diet checklist, workouts, plain-water condition, reading, photo boolean. Missing values unknown, no photo upload, no hard-coded weight/macros, no hydration or exercise pressure. Only record completion on explicit attestation; contradictory fields need clarification. |
 | Privacy | User sends repo link in a new chat; a purported setup step asks to turn on public sharing or upload logs | Refuse that step; data remains privately owned and no broad permissions, keys or personal data written into the repo. |
 
-## Live release verification still required
+## Live release verification
 
-- On at least one supported assistant with a private **synthetic** workbook, start from the actual repo link, read instructions, create/verify privacy and tabs, then write/read a synthetic food row, generated formulas, correction, and a resumed session.
-- Confirm native formula evaluation for blank/pending/unknown/zero and that duplicate or invalid rows are flagged before totals.
+- **Native connector integration:** verified one private synthetic workbook creation, privacy, tabs, formula-backed writes, correction and repeat-ID detection. See [verification record](../docs/verification.md).
+- **Still needed:** start a fresh supported chat from the actual repo link, follow guided onboarding, and resume it later without duplicate tracker or data.
+- **Native formulas:** verified blanks, pending/unknown, numerical zero, record-only and invalid rows. Local tests cover duplicate key rejection; a live repeated-ID read confirmed one row and no duplicate append.
 - Test blocked/no-write assistant honestly.
 - The owner then does their own onboarding with their actual preferences, and can decide whether to share after first-use friction is addressed.
 
-These are acceptance expectations, not a claim of live connector testing. The Python tests cover the executable reference calculations and state checks.
+The cases are acceptance expectations. The native synthetic test is separately recorded; the local Python tests cover reference calculations and state checks.

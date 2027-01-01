@@ -192,6 +192,16 @@ class DailyFuelTests(unittest.TestCase):
         self.assertEqual(grocery_list(entries, {"meal":1}),
                          [{"ingredient":"Carrots", "unit":"g", "quantity":None, "unknown_count":1}])
 
+    def test_sheet_missing_counts_require_numeric_cell_results(self):
+        formulas = load_schema()["tables"]["Days"]["formulas"]
+        # Live Sheets revealed COUNTIFS("<>") includes formula-generated
+        # empty strings, including entirely missing nutrients. Count only
+        # numeric effective results; true zero remains a number.
+        for col in ("R", "V", "W", "X"):
+            self.assertIn("SUMPRODUCT", formulas[col])
+            self.assertIn("ISNUMBER", formulas[col])
+            self.assertNotIn('"<>"', formulas[col])
+
     def test_schema_food_and_day_formula_columns_are_defined(self):
         schema = load_schema()
         self.assertEqual(set(schema["tables"]), {"Settings", "Food", "Days", "Meals"})

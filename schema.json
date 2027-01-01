@@ -39,7 +39,8 @@
         "goal",
         "challenge_preset",
         "challenge_start_date",
-        "diet_plan"
+        "diet_plan",
+        "budget_preference"
       ],
       "setup_values": [
         "incomplete",
@@ -61,6 +62,12 @@
       "challenge_presets": [
         "",
         "75-hard"
+      ],
+      "budget_preference_options": [
+        "shoestring",
+        "budget-conscious",
+        "flexible",
+        ""
       ]
     },
     "Food": {
@@ -142,13 +149,13 @@
         "O": "=IF(A{row}=\"\",\"\",COUNTIFS(Food!$B$2:$B,$A{row},Food!$M$2:$M,\"confirmed\")+COUNTIFS(Food!$B$2:$B,$A{row},Food!$M$2:$M,\"estimate\"))",
         "P": "=IF(A{row}=\"\",\"\",COUNTIFS(Food!$B$2:$B,$A{row},Food!$M$2:$M,\"pending\"))",
         "Q": "=IF(A{row}=\"\",\"\",COUNTIFS(Food!$B$2:$B,$A{row},Food!$M$2:$M,\"estimate\"))",
-        "R": "=IF(A{row}=\"\",\"\",COUNTIFS(Food!$B$2:$B,$A{row},Food!$M$2:$M,\"confirmed\",Food!$N$2:$N,\"\",Food!$O$2:$O,\"\",Food!$P$2:$P,\"\")+COUNTIFS(Food!$B$2:$B,$A{row},Food!$M$2:$M,\"estimate\",Food!$N$2:$N,\"\",Food!$O$2:$O,\"\",Food!$P$2:$P,\"\"))",
+        "R": "=IF(A{row}=\"\",\"\",O{row}-SUMPRODUCT((Food!$B$2:$B=$A{row})*((Food!$M$2:$M=\"confirmed\")+(Food!$M$2:$M=\"estimate\"))*((ISNUMBER(Food!$N$2:$N)+ISNUMBER(Food!$O$2:$O)+ISNUMBER(Food!$P$2:$P)>0))))",
         "S": "=IF(OR(A{row}=\"\",O{row}=0,R{row}>0,O{row}+Y{row}=W{row}),\"\",SUMIFS(Food!$N$2:$N,Food!$B$2:$B,$A{row},Food!$M$2:$M,\"confirmed\")+SUMIFS(Food!$N$2:$N,Food!$B$2:$B,$A{row},Food!$M$2:$M,\"estimate\"))",
         "T": "=IF(OR(A{row}=\"\",O{row}=0,R{row}>0,O{row}+Y{row}=X{row}),\"\",SUMIFS(Food!$O$2:$O,Food!$B$2:$B,$A{row},Food!$M$2:$M,\"confirmed\")+SUMIFS(Food!$O$2:$O,Food!$B$2:$B,$A{row},Food!$M$2:$M,\"estimate\"))",
         "U": "=IF(OR(A{row}=\"\",O{row}=0,R{row}>0,O{row}+Y{row}=V{row}),\"\",SUMIFS(Food!$P$2:$P,Food!$B$2:$B,$A{row},Food!$M$2:$M,\"confirmed\")+SUMIFS(Food!$P$2:$P,Food!$B$2:$B,$A{row},Food!$M$2:$M,\"estimate\"))",
-        "V": "=IF(A{row}=\"\",\"\",O{row}+Y{row}-(COUNTIFS(Food!$B$2:$B,$A{row},Food!$M$2:$M,\"confirmed\",Food!$P$2:$P,\"<>\")+COUNTIFS(Food!$B$2:$B,$A{row},Food!$M$2:$M,\"estimate\",Food!$P$2:$P,\"<>\")))",
-        "W": "=IF(A{row}=\"\",\"\",O{row}+Y{row}-(COUNTIFS(Food!$B$2:$B,$A{row},Food!$M$2:$M,\"confirmed\",Food!$N$2:$N,\"<>\")+COUNTIFS(Food!$B$2:$B,$A{row},Food!$M$2:$M,\"estimate\",Food!$N$2:$N,\"<>\")))",
-        "X": "=IF(A{row}=\"\",\"\",O{row}+Y{row}-(COUNTIFS(Food!$B$2:$B,$A{row},Food!$M$2:$M,\"confirmed\",Food!$O$2:$O,\"<>\")+COUNTIFS(Food!$B$2:$B,$A{row},Food!$M$2:$M,\"estimate\",Food!$O$2:$O,\"<>\")))",
+        "V": "=IF(A{row}=\"\",\"\",O{row}+Y{row}-SUMPRODUCT((Food!$B$2:$B=$A{row})*((Food!$M$2:$M=\"confirmed\")+(Food!$M$2:$M=\"estimate\"))*(ISNUMBER(Food!$P$2:$P))))",
+        "W": "=IF(A{row}=\"\",\"\",O{row}+Y{row}-SUMPRODUCT((Food!$B$2:$B=$A{row})*((Food!$M$2:$M=\"confirmed\")+(Food!$M$2:$M=\"estimate\"))*(ISNUMBER(Food!$N$2:$N))))",
+        "X": "=IF(A{row}=\"\",\"\",O{row}+Y{row}-SUMPRODUCT((Food!$B$2:$B=$A{row})*((Food!$M$2:$M=\"confirmed\")+(Food!$M$2:$M=\"estimate\"))*(ISNUMBER(Food!$O$2:$O))))",
         "Y": "=IF(A{row}=\"\",\"\",COUNTIFS(Food!$B$2:$B,$A{row},Food!$M$2:$M,\"record_only\"))"
       },
       "challenge_day_attestation_values": [
@@ -193,6 +200,7 @@
     "unique": "Unique IDs per Food entry and Meal ingredient; one Days row per local date. Re-read after an uncertain write, update exact existing key on correction.",
     "meals": "Each row is one ingredient for exactly one serving of a named saved meal. Explicitly scale when logging or making a grocery list.",
     "optional_metrics": "tracked_metrics is a comma-separated list of user-selected metrics; empty is allowed. Do not ask for or require weight, calorie, protein, goals, or challenge data not selected. Hydration is suggested, not prescribed.",
-    "optional_challenge": "Only when user elects the 75-hard preset, record plain_water_ml independently of general water, challenge checklist flags and explicit completion attestation; unknown stays unknown, safety comes first."
+    "optional_challenge": "Only when user elects the 75-hard preset, record plain_water_ml independently of general water, challenge checklist flags and explicit completion attestation; unknown stays unknown, safety comes first.",
+    "budget": "Optional qualitative food-planning preference only; no spending, transaction, price, or budget tracking."
   }
 }
