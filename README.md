@@ -26,7 +26,7 @@ The onboarding is deliberately individual: choose the metrics you want, from foo
 
 ## What it records
 
-The minimal schema has four tables: settings, individual food entries (with portions and nutrition provenance), daily metrics and optional habits, and saved meal ingredients. Daily totals are calculated, never guessed from memory. The assistant distinguishes confirmed label/database values from estimates, qualitative-only entries and pending unknowns; it never treats a missing meal as zero calories.
+The minimal schema has four tables: settings, individual food entries (with portions and nutrition provenance), daily metrics and optional habits, and saved meal ingredients. Daily totals are calculated, never guessed from memory. The assistant distinguishes measured portions with matching label/database references from estimates, qualitative-only entries and pending unknowns; it never treats a missing meal as zero calories. A saved meal nickname can be reused only after you approve a defined recipe and serving; a generic “chicken bowl” needs clarification, not a guessed calorie count. For batch meals, it uses measured ingredients and actual yield or confirmed equal portions.
 
 ## Privacy and limitations
 
