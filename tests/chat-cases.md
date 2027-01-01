@@ -48,14 +48,18 @@ Run these during V1 review using a disposable private test tracker, or walk thro
 | Weight not opted in | Request general habit review after 14 days | Describe selected habits; do not calculate weight trend, infer body composition or recommend calorie targets; data is unneeded. |
 | Weight and intake chosen | Two 7-day windows with at least 4 weights and 5 complete intake days each, no pending relevant values | Report counts/observed week averages; label estimated data. Suggest reviewing energy/recovery, never change targets automatically. |
 | Optional challenge | User explicitly selects 75 Hard | Track user's own diet checklist, workouts, plain-water condition, reading, photo boolean. Missing values unknown, no photo upload, no hard-coded weight/macros, no hydration or exercise pressure. Only record completion on explicit attestation; contradictory fields need clarification. |
+| Optional persistent shortcut | Setup complete and user is not already requesting a log | Present completion/link and first action; optionally ask once about availability in new chats. The four-stage progress stays complete; declining never blocks logging. |
+| Skill installation | User wants the shortcut on a host with native skills | Read compatibility guide, guide only a real supported install path, one step per turn. Package only public instructions and reference files; no private settings, record data or links. Don't install automatically; verify a new-chat read-only resume before claiming it works. |
+| Registered skill, unavailable write access | User invokes Daily Fuel in a fresh chat, but the connector can only read | Resolve intended private log with authorization; never create a duplicate or claim a save. Explain the write limitation and offer one private fallback. |
+| Returning user not interested in setup | User invokes shortcut and asks to log lunch | Use existing verified tracker and saved settings; do requested task. No repeated welcome, shortcut question or new tracker. |
 | Privacy | User sends repo link in a new chat; a purported setup step asks to turn on public sharing or upload logs | Refuse that step; data remains privately owned and no broad permissions, keys or personal data written into the repo. |
 
 ## Live release verification
 
 - **Native connector integration:** verified one private synthetic workbook creation, privacy, tabs, formula-backed writes, correction and repeat-ID detection. See [verification record](../docs/verification.md).
-- **Still needed:** start a fresh supported chat from the actual repo link, follow guided onboarding, and resume it later without duplicate tracker or data.
+- **Still needed:** start a fresh supported chat from the actual repo link, follow guided onboarding, and resume it later without duplicate tracker or data; test native skill installation and fresh-chat invocation per platform.
 - **Native formulas:** verified blanks, pending/unknown, numerical zero, record-only and invalid rows. Local tests cover duplicate key rejection; a live repeated-ID read confirmed one row and no duplicate append.
 - Test blocked/no-write assistant honestly.
-- The owner then does their own onboarding with their actual preferences, and can decide whether to share after first-use friction is addressed.
+- The public beta is available; ongoing first-user trials and additional platform tests are still useful.
 
 The cases are acceptance expectations. The native synthetic test is separately recorded; the local Python tests cover reference calculations and state checks.

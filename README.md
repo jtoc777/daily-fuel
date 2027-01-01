@@ -12,6 +12,10 @@ That's it **on a capable assistant**: for example, one with an authenticated Goo
 
 **No software install or separate account is needed for the planned Sheets route.** If the user prefers an SQL storage engine later, an adapter can implement the same logical contract in [schema.json](schema.json). No hosted SQL service is provisioned or supported in this prototype. See [adapters/google-sheets.md](adapters/google-sheets.md).
 
+## Use it again tomorrow
+
+Return to your Daily Fuel chat, or install Daily Fuel as a reusable skill in a compatible assistant so you can say “Daily Fuel, log my lunch” in a new chat. After setup, the assistant can offer to help you add that optional shortcut. Your private tracker remains the same; neither installing a skill nor changing chats should create another tracker. See the [compatibility and installation guide](docs/compatibility.md) for Gemini, Claude, ChatGPT, and Grok. Native skill support and spreadsheet write permissions vary by product and plan. No GitHub account or fork is required to use Daily Fuel; fork only if you want your own code changes.
+
 ## Talk to it
 
 - "I had 170 g of Greek yogurt and a banana."
@@ -51,4 +55,4 @@ python3 -m unittest discover -s tests -v
 python3 daily_fuel.py --help
 ```
 
-The local tests exercise reference calculations and the storage gate. A native Google Sheets synthetic integration test also passed: create, private permission verification, schema, writes, formula calculations, correction and repeat-ID detection. Fresh-chat onboarding/resume still needs a live trial before public release. See [docs/verification.md](docs/verification.md).
+The local tests exercise reference calculations and the storage gate. A native Google Sheets synthetic integration test also passed: create, private permission verification, schema, writes, formula calculations, correction and repeat-ID detection. Daily Fuel is an early beta: fresh-chat resume and cross-platform write reliability still need live verification. See [docs/verification.md](docs/verification.md).

@@ -1,0 +1,27 @@
+# Use Daily Fuel across chats
+
+The simplest route on any capable assistant is to keep a private Daily Fuel chat and use it each day. If the assistant offers reusable skills, the same public skill can be installed once and invoked by name from other chats. The skill is the workflow; the Google Sheet is the user's separate private record. Installing a skill is optional, and changing assistants never requires making the tracker or its URL public.
+
+## Install the reusable skill (optional)
+
+After the usual setup, ask the assistant to install Daily Fuel as a personal skill, if its interface supports that. Only use an actual native installation option and review the files/permissions. If manual upload is necessary, [download the public repository](https://github.com/jtoc777/daily-fuel/archive/refs/heads/main.zip), extract it, and use a folder named `daily-fuel` containing `SKILL.md`, `schema.json`, `LICENSE`, `adapters/google-sheets.md` and `docs/compatibility.md` (preserve the relative paths). These files are sufficient for the native Sheets workflow. Keep any personal tracker data, workbook identifiers, private configuration and credentials out of the skill package. No scripts or developer credentials are needed for the Sheets route.
+
+Documented capabilities as of January 2027; available tools and permissions vary by account, plan, product surface and rollout. These are installation paths, not claims that Daily Fuel has been tested end-to-end on every product.
+
+| Assistant | Optional shortcut | Storage capability to verify |
+| --- | --- | --- |
+| Gemini | On web/Mac, open Customize → Skills and create/upload the skill folder; choose it by name or use the host's skill picker (see [Google skill guide](https://support.google.com/gemini/answer/17094296)). | [Gemini Workspace actions](https://support.google.com/gemini/answer/17094507) include creating/editing Sheets. Google Workspace must be connected; Keep Activity off disables related connected-app features. Explain that privacy tradeoff and never change it on the user's behalf. |
+| Claude | Zip the `daily-fuel` folder and use Plugins → Add → Upload plugin, or Customize → Skills → Upload a skill in the older UI. Enable the supported file-creation capability if the user chooses to. [Claude skill guide](https://support.claude.com/en/articles/12512180-use-skills-in-claude). | Connect the user's personal Google Workspace via [Claude's connector](https://support.claude.com/en/articles/10166901-use-google-workspace-connectors). Native Sheet editing is documented; verify exact read/write and privacy requirements in this session. |
+| ChatGPT | If available, Plugins → Skills → Add → upload from computer; eligible workspace and Codex capabilities differ. See [Skills](https://help.openai.com/en/articles/20001066-skills-in-chatgpt) and [plugins](https://help.openai.com/en/articles/20001256-plugins-in-chatgpt). On accounts without this, use a private [Project](https://help.openai.com/en/articles/10169521-projects-in-chatgpt) with the public instructions/reference files or one dedicated chat. | Connect [Google Drive and supported Sheets actions](https://help.openai.com/en/articles/10929079-google-drive-app-and-setup-in-chatgpt). A compatible native Sheets integration passed synthetic tests; not every ChatGPT surface has the same tools. |
+| Grok | [Grok Build](https://x.ai/build) supports reusable skills; follow that product's supported skill installation flow if already using it. Regular Grok chat skill import has not been verified. Don't ask users to install a coding agent just to log meals. | Google Drive access alone does not establish native Sheets write support. Treat regular Grok as unverified; use the capability checks below or offer a private manual/session-only option. |
+
+## Start a new chat
+
+After installing, try: **“Daily Fuel, show today's totals from my existing private tracker.”** Select the skill in the assistant's picker if needed. Let the user choose their own personal account and approve access; the assistant should find and validate the same private workbook, not create another one. If this works, use normal prompts such as “Daily Fuel, log 150 g of plain Greek yogurt” or “Daily Fuel, what should I eat next?” Do not log the example as an actual meal just to test the shortcut.
+
+## Verify before saving
+
+- Confirm the available connected tools can find authorized files, read metadata and exact cell ranges, create or update native Sheets where needed, and read back writes. A connector name, advertised ability, or successful login is not proof of these abilities.
+- Follow the [Google Sheets adapter](../adapters/google-sheets.md) to verify owner-only access, existing tracker identity and schema. For authorized new trackers, the adapter's harmless setup-state readback tests durable writes before any personal entries. When resuming, never reset settings to test a write.
+- For platform qualification, use a separately approved disposable private test workbook with synthetic values to exercise formula-backed append, exact-ID correction, retry and readback; never put fake records in the user's real log. The initial native Sheets integration passed these checks; live repeatability across products is still being tested.
+- If the assistant cannot actually save and verify the record, say so. Offer the simplest available private alternative, one at a time, or a session-only trial clearly identified as unsaved. Do not ask for keys, weaken privacy controls, or switch to public sharing.
