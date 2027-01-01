@@ -6,9 +6,9 @@ A tiny, chat-first nutrition and habit tracker. Tell your AI what you ate, how y
 
 Paste this repository's link into an AI chat with access to your own private storage, followed by:
 
-> Set up Daily Fuel for me using this repository. Read the README, SKILL.md, schema.json and the appropriate storage instructions. Check what private storage you can really create, read and update, ask my permission before creating it, then guide me through the short onboarding. Keep my personal data and credentials out of this repository. Don't claim anything was saved unless you can verify it.
+> Set up Daily Fuel for me. Read SKILL.md, schema.json and the storage instructions. Guide me with one short conversational question at a time; never present a setup survey or technical choices unless I ask. Keep my log private and verify every save.
 
-That's it **on a capable assistant**: for example, one with an authenticated Google Drive/Sheets connector that can create and edit native spreadsheets. You may need to connect your Google account once. The assistant will tell you whether it can actually use the connector before proceeding. An ordinary chat with no durable write access cannot install a working tracker just from a link; it can offer a copyable private template or a session-only trial without claiming that your logs persist.
+That's it **on a capable assistant**: for example, one with an authenticated Google Drive/Sheets connector that can create and edit native spreadsheets. You may need to connect your Google account once. The assistant should handle setup behind the scenes and ask one short question at a time. If Google access is missing, its first response should be: **“Your log would stay in your private Google Drive, not be shared with Daily Fuel or other users. Want to connect your Google account?”** A chat without durable write access cannot save your log; it can offer one alternative at a time.
 
 **No software install or separate account is needed for the planned Sheets route.** If the user prefers an SQL storage engine later, an adapter can implement the same logical contract in [schema.json](schema.json). No hosted SQL service is provisioned or supported in this prototype. See [adapters/google-sheets.md](adapters/google-sheets.md).
 
@@ -31,6 +31,7 @@ The minimal schema has four tables: settings, individual food entries (with port
 ## Privacy and limitations
 
 - Every user creates or chooses their own private tracker; no shared central database. Never put your health or meal data, screenshots, log files, credentials, or tracker IDs in this public repository.
+- Daily Fuel has no shared service, telemetry or access to your private log. Your chosen AI provider and storage provider process the data you give them under their own privacy policies; no system can promise zero privacy risk.
 - Never grant broad permissions just to make setup work, and never paste private keys or passwords into chat.
 - Nutrition numbers are estimates even with good labels. The tool supports tracking, not medical diagnosis or guaranteed fat loss. Set reasonable targets with appropriate professional guidance when needed; challenge completion is never more important than safety.
 - The public repo includes an optional, dependency-free Python reference calculator and synthetic tests. No Python is required for the Sheets workflow.
